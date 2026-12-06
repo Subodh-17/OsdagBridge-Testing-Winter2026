@@ -24,7 +24,7 @@ This repository contains the complete, evidence-backed software testing, defect 
 
 ## 2. Quick Start & Key Documents
 
-1. **Master Technical Report:** [`submission/pdf/OsdagBridge_Testing_Technical_Report_Subodh_Bansode.pdf`](file:///submission/pdf/OsdagBridge_Testing_Technical_Report_Subodh_Bansode.pdf) — Start here. A 7-page executive engineering report covering defect taxonomy, mathematical proofs, remediation benchmarks, full-pipeline verification, and upstream issue cross-references.
+1. **Master Technical Report:** [`submission/pdf/OsdagBridge_Testing_Technical_Report_Subodh_Bansode.pdf`](submission/pdf/OsdagBridge_Testing_Technical_Report_Subodh_Bansode.pdf) — Start here. A 7-page executive engineering report covering defect taxonomy, mathematical proofs, remediation benchmarks, full-pipeline verification, and upstream issue cross-references.
 2. **Test Runner:** Run `run_submission_tests.bat` (Windows) or `run_submission_tests.sh` (Linux/macOS) from the repository root to execute the automated verification test suites.
 3. **Headless Full Design Execution:** Run `python testing/scripts/run_full_design_from_osi.py` to execute a complete end-to-end design of the sample bridge project.
 4. **Interactive GUI Launch:** Launch the desktop application directly from the packaged source:
@@ -58,13 +58,13 @@ Our formal engineering remediation comprises 5 critical defects resolved in 6 sm
 - **Patch `0007` (DEF-MOVING-LOAD-MESH):** Follow-up commit `bbfe14c` on branch `fix/moving-load-mesh-mapping` (parent `f555075`). Resolves a moving-load point load mapping regression where vehicle axles crossing outside deck boundaries raised an unhandled `ValueError`. Vehicle point loads off the deck now contribute zero reaction, while non-vehicle point loads retain strict fail-closed boundary validation.
 
 ### Applying Patches Upstream
-All 7 commits are exported as clean git patches in [`patches/`](file:///patches/):
+All 7 commits are exported as clean git patches in [`patches/`](patches/):
 ```bash
 git clone https://github.com/Nidhikhare12/OsdagBridge.git && cd OsdagBridge
 git checkout -b fix d74f56dd7f22925fb8148cabf5740ed8d1e39ff3
 git am ../patches/*.patch
 ```
-The tree in [`source/OsdagBridge/`](file:///source/OsdagBridge/) already has all 7 patches applied (`bbfe14c`), allowing all tests to execute out of the box without manual patch application.
+The tree in [`source/OsdagBridge/`](source/OsdagBridge/) already has all 7 patches applied (`bbfe14c`), allowing all tests to execute out of the box without manual patch application.
 
 ---
 
@@ -101,8 +101,8 @@ pip install -r testing/requirements-tests.txt
 
 ### B. Full Conda Environment (`osdagbridge-py312`)
 Required for the full-pipeline live-load conservation suite, headless end-to-end design script (`run_full_design_from_osi.py`), and the desktop GUI. Requires `PySide6`, `pythonocc-core`, and `osdag` from the `osdag` conda channel:
-- Upstream specification: [`source/OsdagBridge/environment.yml`](file:///source/OsdagBridge/environment.yml)
-- Verified migration setup: [`documentation/PHASE_1C_ENVIRONMENT_MIGRATION_REPORT.md`](file:///documentation/PHASE_1C_ENVIRONMENT_MIGRATION_REPORT.md)
+- Upstream specification: [`source/OsdagBridge/environment.yml`](source/OsdagBridge/environment.yml)
+- Verified migration setup: [`documentation/PHASE_1C_ENVIRONMENT_MIGRATION_REPORT.md`](documentation/PHASE_1C_ENVIRONMENT_MIGRATION_REPORT.md)
 
 ### Test Execution Commands
 From the repository root:
@@ -142,13 +142,13 @@ Both target configurations were verified interactively in the desktop applicatio
    - Output Dock populated across 53 load combinations including footpath and median barrier loadings.
    - OpenCASCADE 3D CAD rendered asymmetric deck, median barrier, and internal cross bracings with 0 errors.
 
-Screenshots and detailed verification notes are located in [`evidence/screenshots/live_gui_verification/`](file:///evidence/screenshots/live_gui_verification/).
+Screenshots and detailed verification notes are located in [`evidence/screenshots/live_gui_verification/`](evidence/screenshots/live_gui_verification/).
 
 ---
 
 ## 7. Engineering Limitations & Boundaries
 
-1. **Remediation Scope:** Exactly 5 of the 20 cataloged defects (Batches 1–3 + follow-up commit) are committed to source code. The remaining 15 defects are thoroughly documented in [`reports/SUBMISSION_TECHNICAL_REPORT.md`](file:///reports/SUBMISSION_TECHNICAL_REPORT.md) and [`submission/github_issues/`](file:///submission/github_issues/) with root-cause analyses, proposed diffs, and test fixtures.
+1. **Remediation Scope:** Exactly 5 of the 20 cataloged defects (Batches 1–3 + follow-up commit) are committed to source code. The remaining 15 defects are thoroughly documented in [`reports/SUBMISSION_TECHNICAL_REPORT.md`](reports/SUBMISSION_TECHNICAL_REPORT.md) and [`submission/github_issues/`](submission/github_issues/) with root-cause analyses, proposed diffs, and test fixtures.
 2. **Moving Load Point Load Dropping:** Setting `allow_out_of_mesh=True` during vehicle traversal correctly assigns 0 grillage reaction to off-bridge vehicle axles. Direct manual point load calls retain default `allow_out_of_mesh=False` to fail-closed on misplaced inputs.
 3. **Integration Testing Boundaries:** Full-pipeline coverage evaluates live-load conservation across three geometries and end-to-end design on the sample project. The design results are verified comparatively across code versions rather than an independent manual bridge calculation.
 4. **Certification Disclaimer:** This work was performed as an evaluation submission for the FOSSEE Winter Internship 2026 screening task. It does not constitute professional certification of the entire OsdagBridge codebase, and does not claim that the entire application is defect-free.
@@ -159,6 +159,6 @@ Screenshots and detailed verification notes are located in [`evidence/screenshot
 
 - **Author:** Subodh Shivmurti Bansode  
 - **GitHub:** [@Subodh-17](https://github.com/Subodh-17)  
-- **Repository:** [Subodh-17/OsdagBridge-Testing-Winter2026](https://github.com/Subodh-17/OsdagBridge-Testing-Winter2026) (Private)  
+- **Repository:** [Subodh-17/OsdagBridge-Testing-Winter2026](https://github.com/Subodh-17/OsdagBridge-Testing-Winter2026)
 - **Host Institution:** FOSSEE, IIT Bombay  
 - **Submission Date:** November 2026  
