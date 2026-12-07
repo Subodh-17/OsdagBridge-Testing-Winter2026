@@ -124,7 +124,7 @@ python -m osdagbridge.desktop
 
 | Verification Suite | Target Defect / Scope | Test Count | Status |
 |:--|:--|:--:|:--:|
-| **Evidence Governance** | Manifest integrity, HMAC verification, adversarial injection rejection | 27 | **27/27 PASS** |
+| **Evidence Governance** | Manifest integrity, HMAC verification, adversarial injection rejection (`27/27` on Windows; `24 passed, 3 Windows-only skipped` on Linux/macOS) | 27 | **PASS** |
 | **Batch 2 Load Conservation** | DEF-18: Comprehensive, line load, and patch load equilibrium | 17 | **17/17 PASS** |
 | **Batch 3 Factor Scaling** | DEF-01: Load factor scaling & compounding (re-verifies Batch 1) | 15 | **15/15 PASS** |
 | **Moving-Load Mesh Mapping** | DEF-MOVING-LOAD-MESH: Point-load mapping & axle traversal | 10 | **10/10 PASS** |
@@ -162,3 +162,10 @@ Screenshots and detailed verification notes are located in [`evidence/screenshot
 - **Repository:** [Subodh-17/OsdagBridge-Testing-Winter2026](https://github.com/Subodh-17/OsdagBridge-Testing-Winter2026)
 - **Host Institution:** FOSSEE, IIT Bombay  
 - **Submission Date:** November 2026  
+
+---
+
+## 9. License & Attribution
+
+- **Upstream Software Under Test:** Vendored source in [`source/OsdagBridge/`](source/OsdagBridge/) is licensed under the **GNU General Public License v3.0** ([`source/OsdagBridge/LICENSE`](source/OsdagBridge/LICENSE)).
+- **Screening Submission Wrapper:** No separate root `LICENSE` file is committed for the surrounding test suites, reports, and evidence package.
