@@ -3,11 +3,32 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.coverage
+htmlcov/
 
-# Local runtime files generated during execution
-ResourceFiles/
+# Local virtual environments (per README Setup)
+venv/
+.venv/
+
+# Local runtime scratch (keep packaged source ResourceFiles assets tracked)
+/ResourceFiles/
+!source/OsdagBridge/src/osdagbridge/core/data/ResourceFiles/
+!source/OsdagBridge/src/osdagbridge/core/data/ResourceFiles/**
 .env
 .env.*
+
+# Editor & OS artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.tmp
+*.bak
+*.orig
 
 # Resume (submitted privately to FOSSEE portal, strictly excluded from git tracking)
 *resume*
