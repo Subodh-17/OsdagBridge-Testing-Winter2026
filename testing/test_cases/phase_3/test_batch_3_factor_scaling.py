@@ -8,6 +8,7 @@ Directive: P3-B3-AUTH-003
 import math
 import sys
 import os
+import tempfile
 import unittest
 import numpy as np
 
@@ -22,6 +23,7 @@ if SRC_DIR not in sys.path:
 
 import ospgrillage as og
 import openseespy.opensees as ops
+from testing.test_cases.baseline_regression.evidence_guard import validate_evidence_directory
 from testing.test_cases.baseline_regression.run_all_baseline_tests import (
     BASE_CFG,
     test_tc_reg_cap_stiffener,
@@ -29,9 +31,6 @@ from testing.test_cases.baseline_regression.run_all_baseline_tests import (
     test_tc_reg_rpt_status,
 )
 from osdagbridge.core.bridge_types.plate_girder.plategirderbridge import PlateGirderBridge
-
-BATCH_3_EVIDENCE_DIR = os.path.join(REPO_ROOT, "testing", "evidence", "phase_3", "batch_3")
-os.makedirs(BATCH_3_EVIDENCE_DIR, exist_ok=True)
 
 
 def create_standard_grillage(L, W, nl, nt, edge_dist=0.5, name="std_grillage"):
@@ -340,19 +339,25 @@ class TestBatch3FactorScaling(unittest.TestCase):
         # Verify that load_groups[0]["load"] in lc still has nominal magnitude 1000.0
         self.assertEqual(lc.load_groups[0]["load"].load_point_1.p, 1000.0)
 
+    def _run_with_isolated_evidence(self, test_fn):
+        """Run an invariance check against a fresh validated temporary evidence directory."""
+        with tempfile.TemporaryDirectory(prefix="osdag_batch3_evidence_") as td:
+            run_dir = validate_evidence_directory(td)
+            return test_fn(evidence_dir=run_dir)
+
     def test_invariance_batch_1_def12(self):
         """Invariance Gate: Batch 1 DEF-12 bearing stiffener buckling capacity remains 63.4 kN."""
-        res = test_tc_reg_cap_stiffener(evidence_dir=BATCH_3_EVIDENCE_DIR)
+        res = self._run_with_isolated_evidence(test_tc_reg_cap_stiffener)
         self.assertEqual(res["status"], "PASS")
 
     def test_invariance_batch_1_def11(self):
         """Invariance Gate: Batch 1 DEF-11 girder count alignment remains 4 girders."""
-        res = test_tc_reg_geo_count(evidence_dir=BATCH_3_EVIDENCE_DIR)
+        res = self._run_with_isolated_evidence(test_tc_reg_geo_count)
         self.assertEqual(res["status"], "PASS")
 
     def test_invariance_batch_1_def08(self):
         """Invariance Gate: Batch 1 DEF-08 executive summary status remains dynamic and PASS."""
-        res = test_tc_reg_rpt_status(evidence_dir=BATCH_3_EVIDENCE_DIR)
+        res = self._run_with_isolated_evidence(test_tc_reg_rpt_status)
         self.assertEqual(res["status"], "PASS")
 
     def test_invariance_batch_2_statics(self):
