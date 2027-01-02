@@ -8,6 +8,8 @@
 **Remediated Source HEAD:** Commit `bbfe14c7dfe1954bb890579f7e076edfbe180fd6`  
 **Governing Standards:** IRC:6-2017, IRC:22-2015, IRC:24-2010, IS 800:2007  
 
+![OsdagBridge live GUI verification — Configuration A](evidence/screenshots/live_gui_verification/live_gui_config_a_main_window.png)
+
 ---
 
 ## 1. Project Overview & Screening-Task Context
@@ -125,7 +127,8 @@ python -m osdagbridge.desktop
 | Verification Suite | Target Defect / Scope | Test Count | Status |
 |:--|:--|:--:|:--:|
 | **Evidence Governance** | Manifest integrity, HMAC verification, adversarial injection rejection (`27/27` on Windows; `24 passed, 3 Windows-only skipped` on Linux/macOS) | 27 | **PASS** |
-| **Batch 2 Load Conservation** | DEF-18: Comprehensive, line load, and patch load equilibrium | 17 | **17/17 PASS** |
+| **Batch 2 Load Conservation** | DEF-18: Comprehensive grillage equilibrium (`test_batch_2_comprehensive.py`) | 17 | **17/17 PASS** |
+| **Batch 2 Line / Patch Detail** | DEF-18: Line-load (`11`) and patch-load (`5`) detail suites | 16 | **16/16 PASS** |
 | **Batch 3 Factor Scaling** | DEF-01: Load factor scaling & compounding (re-verifies Batch 1) | 15 | **15/15 PASS** |
 | **Moving-Load Mesh Mapping** | DEF-MOVING-LOAD-MESH: Point-load mapping & axle traversal | 10 | **10/10 PASS** |
 | **Full-Pipeline Live-Load** | Live-load conservation compiled from `.osi` across bridge geometries | 3 | **3/3 PASS** |
